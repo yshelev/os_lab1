@@ -10,8 +10,19 @@ endif()
 
 find_package(Threads REQUIRED)
 
-add_executable(main
-    main.c
+add_library(usbcore STATIC
+    src/app.c
+    src/utils.c
+    src/serial.c
+    src/store.c
 )
-target_include_directories(main PRIVATE src)
-target_link_libraries(main PRIVATE Threads::Threads)
+target_include_directories(usbcore PUBLIC src)
+
+add_executable(main main.c)
+target_link_libraries(main PRIVATE usbcore Threads::Threads)
+
+add_executable(test_store src/test_store.c)
+target_link_libraries(test_store PRIVATE usbcore Threads::Threads)
+
+enable_testing()
+add_test(NAME test_store COMMAND test_store)

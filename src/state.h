@@ -10,4 +10,6 @@
 #define READ_SIZE 512
 #define BUFFER_SIZE READ_SIZE * 2
 
-#define 
+#define MEASUREMENTS_FILE "data/measurements.log"
+#define HOUR_FILE "data/average_hour.log"
+#define DAY_FILE "data/average_day.log"

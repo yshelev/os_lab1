@@ -12,6 +12,15 @@
 #define READ_SIZE 512
 #define BUFFER_SIZE READ_SIZE * 2
 
+#define COUNT_TO_TRIGGER_HOUR_FILE_WRITE_FILE 60 * 60
+#define COUNT_TO_TRIGGER_DAY_FILE_WRITE_FILE 24 * COUNT_TO_TRIGGER_HOUR_FILE_WRITE_FILE
+ 
+
 #define MEASUREMENTS_FILE "data/measurements.log"
 #define HOUR_FILE "data/average_hour.log"
 #define DAY_FILE "data/average_day.log"
+
+typedef struct {
+    float sum; 
+    int count; 
+} AVERAGE; 

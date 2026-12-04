@@ -1,5 +1,4 @@
 #include "utils.h"
-#include "state.h"
 
 time_t now_time() {
     return time(NULL);
@@ -31,8 +30,16 @@ time_t day_ago(time_t t) {
 }
 
 void pad_record(char rec[RECORD_SIZE], const char* s) {
-    memset(rec, 0, RECORD_SIZE);                  
+    memset(rec, ' ', RECORD_SIZE);                  
     size_t n = strlen(s);
-    if (n > RECORD_SIZE) n = RECORD_SIZE;           
     memcpy(rec, s, n);
+    rec[RECORD_SIZE - 1] = '\n'; 
+}
+
+void generate_string(char rec[RECORD_SIZE], const struct tm* tm, float value) {
+    char buf[RECORD_SIZE];
+    size_t offset = strftime(buf, RECORD_SIZE, "%Y-%m-%d %H:%M:%S", tm);
+    snprintf(buf + offset, RECORD_SIZE - offset, " %.10g\n", value);
+
+    pad_record(rec, (const char*)buf); 
 }

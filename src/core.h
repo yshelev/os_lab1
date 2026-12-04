@@ -1,1 +1,1 @@
-void run(); 
+void run(sig_atomic_t* g_running);

@@ -11,15 +11,6 @@
 #endif
 
 
-enum SerialReturnCode {
-    SERIAL_OK = 0, 
-    SERIAL_ERR_OPEN = -1, 
-    SERIAL_ERR_SETUP = -2, 
-    SERIAL_ERR_READ = -3, 
-    SERIAL_ERR_NO_DATA = -4, 
-    SERIAL_READ_BUFFER_OVERFLOW = -5
-};
-
 struct SerialPort {
     #ifdef _WIN32
         HANDLE h;

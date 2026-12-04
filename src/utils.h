@@ -8,5 +8,6 @@ time_t day_ago(time_t t);
 time_t month_ago(time_t t); 
 time_t year_start(time_t t); 
 void pad_record(char rec[RECORD_SIZE], const char* s); 
+void generate_string(char rec[RECORD_SIZE], const struct tm* tm, float value); 
 
 #endif

@@ -2,6 +2,9 @@
 #define UTILS_H
 #include <time.h>
 
-time_t now_time(); 
+time_t now_time();
+time_t day_ago(time_t t); 
+time_t month_ago(time_t t); 
+time_t year_start(time_t t); 
 
 #endif

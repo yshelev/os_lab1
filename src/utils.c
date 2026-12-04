@@ -1,4 +1,5 @@
-#include <time.h>
+#include "utils.h"
+#include "state.h"
 
 time_t now_time() {
     return time(NULL);
@@ -29,3 +30,9 @@ time_t day_ago(time_t t) {
     return mktime(&tm);
 }
 
+void pad_record(char rec[RECORD_SIZE], const char* s) {
+    memset(rec, 0, RECORD_SIZE);                  
+    size_t n = strlen(s);
+    if (n > RECORD_SIZE) n = RECORD_SIZE;           
+    memcpy(rec, s, n);
+}

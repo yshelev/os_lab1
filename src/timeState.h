@@ -7,9 +7,7 @@ struct lastTimeActivities {
 }; 
 
 enum logPruneCutoff {
-    MEASUREMENTS_LOG_CUTOFF = 24 * 3600, 
-    HOUR_LOG_CUTOFF = 30 * 24 * 3600, 
-    DAY_LOG_CUTOFF = 365 * 24 * 3600 
+    MEASUREMENTS_LOG_CUTOFF = 24 * 60 * 60, 
+    HOUR_LOG_CUTOFF = 30 * 24 * 60 * 60, 
+    DAY_LOG_CUTOFF = 365 * 24 * 60 * 60 
 };
-
-#define MEASUREMENTS_FILE_WRITE_DELAY 30 

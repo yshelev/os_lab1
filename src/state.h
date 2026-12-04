@@ -7,6 +7,8 @@
     #define SERIAL_NAME "\\\\.\\COM3"
 #endif
 
+#define RECORD_SIZE 32
+
 #define READ_SIZE 512
 #define BUFFER_SIZE READ_SIZE * 2
 

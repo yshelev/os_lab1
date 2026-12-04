@@ -1,36 +1,13 @@
 #include <stdio.h>
 #include "log.h"
 
-void log_prune(const char *path, time_t cutoff)
-{
-    char tmp[512], line[256];
-    snprintf(tmp, sizeof tmp, "%s.tmp", path);
-    FILE *in = fopen(path, "r");
-    FILE *out = fopen(tmp, "w");
-    if (!in || !out) {
-        if (in) fclose(in); 
-        if (out) fclose(out); 
-        return; 
-    }
+long log_write(FILE* f, int index, const char* data[RECORD_SIZE]) {
+    if (!f) return -1;
 
-    int keep = 0;       
+    if (fseek(f, index * RECORD_SIZE, SEEK_SET) != 0) return -1;
 
-    while (fgets(line, sizeof line, in)) {
-        if (!keep) {
-            struct tm t = {0};
-            if (sscanf(line, "%d-%d-%d %d:%d:%d", &t.tm_mday, &t.tm_mon, &t.tm_year,
-                       &t.tm_hour, &t.tm_min, &t.tm_sec) == 6) {
-                t.tm_mon--;
-                t.tm_year -= 1900;
-                t.tm_isdst = -1;
-                keep = mktime(&t) >= cutoff;
-            }
-        }
-        if (keep) fputs(line, out);
-    }
+    size_t n = fwrite(data, 1, (size_t)RECORD_SIZE, f);
+    if (n != (size_t)RECORD_SIZE) return -1;
 
-    fclose(in);
-    fclose(out);
-    remove(path);                     
-    rename(tmp, path);
+    return (long)n;
 }

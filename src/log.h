@@ -1,3 +1,8 @@
-#include <time.h>
+#include "state.h"
 
-void log_prune(const char *path, time_t cutoff); 
+typedef struct logFileRingData{
+    int last_write_index;
+    int total_writes; 
+}; 
+
+long log_write(FILE* f, int index, const char* data[RECORD_SIZE]);

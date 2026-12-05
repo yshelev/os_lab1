@@ -1,4 +1,6 @@
 #include "utils.h"
+#include <string.h>
+#include <stdio.h>
 
 time_t now_time() {
     return time(NULL);
@@ -39,7 +41,7 @@ void pad_record(char rec[RECORD_SIZE], const char* s) {
 void generate_string(char rec[RECORD_SIZE], const struct tm* tm, float value) {
     char buf[RECORD_SIZE];
     size_t offset = strftime(buf, RECORD_SIZE, "%Y-%m-%d %H:%M:%S", tm);
-    snprintf(buf + offset, RECORD_SIZE - offset, " %.10g\n", value);
+    snprintf(buf + offset, RECORD_SIZE - offset, " %.1f", value);
 
     pad_record(rec, (const char*)buf); 
 }

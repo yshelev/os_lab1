@@ -9,5 +9,5 @@ typedef enum SerialReturnCode {
 } SerialReturnCode;
 
 SerialReturnCode serial_open(const char* path, SerialPort** out);
-int serial_read_float(SerialPort* serial_port, float* value);
+SerialReturnCode serial_read_float(SerialPort* serial_port, float* value);
 void serial_close(SerialPort* serial_port);

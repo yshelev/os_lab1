@@ -1,13 +1,22 @@
 #include "serial.h"
 #include "state.h"
+#include <stdlib.h> 
+#include <string.h> 
+#include <stdio.h>
 
 #ifdef _WIN32 
-    #include "windows.h"
+    #include <windows.h>
 #else
     #include <termios.h>
     #include <fcntl.h>
     #include <unistd.h>
     #include <errno.h>
+#endif
+
+#ifdef _WIN32
+SerialReturnCode __serial_setup_win(HANDLE h);
+#else 
+SerialReturnCode __serial_setup_posix(int fd);
 #endif
 
 
@@ -83,7 +92,13 @@ SerialReturnCode serial_open(const char* path, SerialPort** out) {
         if (h == INVALID_HANDLE_VALUE) return SERIAL_ERR_OPEN; 
     #else
         int fd = open(path, O_RDWR | O_NOCTTY | O_NONBLOCK);
-        if (fd < 0) return SERIAL_ERR_OPEN;
+        if (fd < 0) {
+            return SERIAL_ERR_OPEN;
+        }
+
+        int fl = fcntl(fd, F_GETFL, 0);
+        fcntl(fd, F_SETFL, fl & ~O_NONBLOCK);
+        
     #endif
 
     #ifdef _WIN32
@@ -168,7 +183,11 @@ SerialReturnCode __serial_setup_win(HANDLE h) {
 #else
 SerialReturnCode __serial_setup_posix(int fd) {
     struct termios tio;
-    if (tcgetattr(fd, &tio) != 0) { close(fd); return SERIAL_ERR_OPEN; }
+    if (tcgetattr(fd, &tio) != 0) { 
+        printf("tcgetattr");
+        close(fd);
+        return SERIAL_ERR_OPEN;
+    }
     cfmakeraw(&tio);
     cfsetispeed(&tio, BAUD_RATE);
     cfsetospeed(&tio, BAUD_RATE);
@@ -180,7 +199,11 @@ SerialReturnCode __serial_setup_posix(int fd) {
     tio.c_cflag &= ~CRTSCTS;
     tio.c_cc[VMIN] = 0;
     tio.c_cc[VTIME] = 10;
-    if (tcsetattr(fd, TCSANOW, &tio) != 0) { close(fd); return SERIAL_ERR_OPEN; }
+    if (tcsetattr(fd, TCSANOW, &tio) != 0) { 
+        printf("tcsetattr");
+        close(fd); 
+        return SERIAL_ERR_OPEN; 
+    }
     tcflush(fd, TCIOFLUSH);
 
     return SERIAL_OK; 

@@ -1,7 +1,10 @@
+#ifndef STATE_H
+#define STATE_H
+
 #ifndef _WIN32
     #include <termios.h>
     #define BAUD_RATE B9600
-    #define SERIAL_NAME "\\dev\\ttyUSB0"
+    #define SERIAL_NAME "/dev/pts/4"
 #else
     #define BAUD_RATE 9600
     #define SERIAL_NAME "\\\\.\\COM3"
@@ -12,8 +15,8 @@
 #define READ_SIZE 512
 #define BUFFER_SIZE READ_SIZE * 2
 
-#define COUNT_TO_TRIGGER_HOUR_FILE_WRITE_FILE 60 * 60
-#define COUNT_TO_TRIGGER_DAY_FILE_WRITE_FILE 24 * COUNT_TO_TRIGGER_HOUR_FILE_WRITE_FILE
+#define COUNT_TO_TRIGGER_HOUR_FILE_WRITE_FILE 10
+#define COUNT_TO_TRIGGER_DAY_FILE_WRITE_FILE 10 * COUNT_TO_TRIGGER_HOUR_FILE_WRITE_FILE
  
 
 #define MEASUREMENTS_FILE "data/measurements.log"
@@ -24,3 +27,5 @@ typedef struct {
     float sum; 
     int count; 
 } AVERAGE; 
+
+#endif

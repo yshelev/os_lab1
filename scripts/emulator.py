@@ -2,7 +2,7 @@ import serial
 import time
 import random
 
-PORT = 'COM11'       
+PORT = '/dev/pts/3'       
 BAUD = 9600  
 INTERVAL = 1.0      
 
